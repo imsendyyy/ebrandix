@@ -45,7 +45,7 @@ export async function POST(req: Request) {
 
     // 4. Create JWT
     const token = jwt.sign(
-      { userId: user._id },
+      { userId: user._id.toString() },
       process.env.JWT_SECRET as string,
       { expiresIn: "7d" }
     );
@@ -57,9 +57,10 @@ export async function POST(req: Request) {
 
     response.cookies.set("token", token, {
       httpOnly: true,
-      secure: false, // true in production (HTTPS)
+      secure: process.env.NODE_ENV === "production",// true in production (HTTPS)
       sameSite: "strict",
       path: "/",
+      maxAge: 7 * 24 * 60 * 60,
     });
 
     return response;

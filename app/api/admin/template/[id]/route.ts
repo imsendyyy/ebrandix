@@ -1,37 +1,50 @@
+
 import cloudinary from "@/lib/backend/cloudinary";
 import { connectDB } from "@/lib/backend/db";
 import Template from "@/models/Template";
 import { NextRequest, NextResponse } from "next/server";
 
-// ✅ GET SINGLE TEMPLATE
+type RouteContext = {
+  params: Promise<{ id: string }>;
+};
+
+// GET SINGLE TEMPLATE
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: RouteContext
 ) {
   try {
+    const { id } = await params;
+
     await connectDB();
 
-    const template = await Template.findById(params.id).populate("layoutId");
+    const template = await Template.findById(id).populate("layoutId");
 
     if (!template) {
-      return NextResponse.json({ error: "Template not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Template not found" },
+        { status: 404 }
+      );
     }
 
     return NextResponse.json({ template });
-
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "Failed to fetch template" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to fetch template" },
+      { status: 500 }
+    );
   }
 }
 
-
-// ✅ UPDATE TEMPLATE
+// UPDATE TEMPLATE
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: RouteContext
 ) {
   try {
+    const { id } = await params;
+
     await connectDB();
 
     const formData = await req.formData();
@@ -41,15 +54,18 @@ export async function PUT(
     const category = formData.get("category") as string;
     const layoutId = formData.get("layoutId") as string;
 
-    const template = await Template.findById(params.id);
+    const template = await Template.findById(id);
 
     if (!template) {
-      return NextResponse.json({ error: "Template not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Template not found" },
+        { status: 404 }
+      );
     }
 
     let backgroundUrl = template.backgroundUrl;
 
-    // 👉 if new image uploaded
+    // Upload new image if provided
     if (file && file.size > 0) {
       const bytes = await file.arrayBuffer();
       const buffer = Buffer.from(bytes);
@@ -69,7 +85,6 @@ export async function PUT(
       backgroundUrl = uploadResult.secure_url;
     }
 
-    // update fields
     template.name = name || template.name;
     template.category = category || template.category;
     template.layoutId = layoutId || template.layoutId;
@@ -78,32 +93,40 @@ export async function PUT(
     await template.save();
 
     return NextResponse.json({ success: true, template });
-
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "Failed to update template" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to update template" },
+      { status: 500 }
+    );
   }
 }
 
-
-// ✅ DELETE TEMPLATE
+// DELETE TEMPLATE
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: RouteContext
 ) {
   try {
+    const { id } = await params;
+
     await connectDB();
 
-    const template = await Template.findByIdAndDelete(params.id);
+    const template = await Template.findByIdAndDelete(id);
 
     if (!template) {
-      return NextResponse.json({ error: "Template not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Template not found" },
+        { status: 404 }
+      );
     }
 
     return NextResponse.json({ success: true });
-
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "Failed to delete template" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to delete template" },
+      { status: 500 }
+    );
   }
 }

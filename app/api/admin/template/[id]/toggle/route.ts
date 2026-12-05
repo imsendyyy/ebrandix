@@ -2,20 +2,42 @@ import { connectDB } from "@/lib/backend/db";
 import Template from "@/models/Template";
 import { NextRequest, NextResponse } from "next/server";
 
+type Context = {
+  params: Promise<{ id: string }>;
+};
+
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: Context
 ) {
-  await connectDB();
+  try {
+    const { id } = await params;
 
-  const template = await Template.findById(params.id);
+    await connectDB();
 
-  if (!template) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    const template = await Template.findById(id);
+
+    if (!template) {
+      return NextResponse.json(
+        { error: "Not found" },
+        { status: 404 }
+      );
+    }
+
+    template.isActive = !template.isActive;
+
+    await template.save();
+
+    return NextResponse.json({
+      success: true,
+      template,
+    });
+  } catch (error) {
+    console.error("Toggle Template Error:", error);
+
+    return NextResponse.json(
+      { error: "Failed to toggle template status" },
+      { status: 500 }
+    );
   }
-
-  template.isActive = !template.isActive;
-  await template.save();
-
-  return NextResponse.json({ success: true, template });
 }

@@ -9,6 +9,8 @@ import cloudinary from "@/lib/backend/cloudinary";
 import GeneratedPost from "@/models/GeneratedPost";
 import { getUserFromToken } from "@/lib/backend/adminAuth";
 
+export const runtime = "nodejs";
+
 const ICONS = {
   phone: "https://cdn-icons-png.flaticon.com/512/597/597177.png",
   address: "https://cdn-icons-png.flaticon.com/512/684/684908.png"
