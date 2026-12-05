@@ -19,14 +19,13 @@ export const metadata = {
 export default function AuthPage() {
 
   return (
-    <div className="min-h-screen flex bg-[#0F172A] text-white">
-      
+    <div className="min-h-screen flex flex-col bg-[#FAF9FC] text-[#191326] lg:h-screen lg:flex-row lg:overflow-hidden">
+
       {/* LEFT SIDE */}
       <AuthVisual />
 
       {/* RIGHT SIDE */}
-      <div className="flex w-full lg:w-1/2 items-center justify-center p-6">
-        
+      <div className="flex w-full flex-1 items-center justify-center p-5 sm:p-8 lg:h-screen lg:w-1/2 lg:flex-none lg:overflow-y-auto lg:p-10">
         <AuthForm />
       </div>
     </div>

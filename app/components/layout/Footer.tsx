@@ -1,117 +1,145 @@
 
+import Image from "next/image";
+import Link from "next/link";
+import { Mail, ArrowUpRight } from "lucide-react";
+import { FaInstagram, FaFacebookF } from "react-icons/fa";
+
+const footerLinks = {
+  explore: [
+    { label: "All Designs", href: "#designs" },
+    { label: "How It Works", href: "#how-it-works" },
+    { label: "For Businesses", href: "#businesses" },
+  ],
+  account: [
+    { label: "Sign In", href: "/auth" },
+    { label: "Get Started", href: "/auth" },
+  ],
+};
 
 export function Footer() {
   return (
-    <footer className="relative px-6 py-16 overflow-hidden border-t border-white/10">
-      <div className="relative max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
+    <footer className="border-t border-[#EEEAF3] bg-[#FAF9FC]">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-16 sm:px-8">
+
+        {/* Main footer */}
+        <div className="grid gap-12 border-b border-[#EAE5EF] pb-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+
           {/* Brand */}
-          <div className="md:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-purple-500/50">
-                E
-              </div>
-              <span className="text-xl font-bold text-white" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                Ebrandix
-              </span>
-            </div>
-            <p className="text-gray-500 text-sm mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Create stunning social media posts in seconds with AI-powered automation.
+          <div className="max-w-sm">
+            <Link href="/" className="inline-flex">
+              <Image
+                src="/Ebrandix-logo-light.png"
+                alt="Ebrandix"
+                width={160}
+                height={48}
+                className="h-auto w-36 object-contain"
+              />
+            </Link>
+
+            <p className="mt-5 text-sm leading-7 text-gray-500">
+              Beautiful ready-made social media designs for businesses.
+              Make every post look a little more professional with Ebrandix.
             </p>
-            {/* <div className="flex items-center gap-3">
-              {[
-                { icon: Twitter, href: '#' },
-                { icon: Linkedin, href: '#' },
-                { icon: Instagram, href: '#' },
-                { icon: Github, href: '#' },
-              ].map((social, idx) => (
-                <motion.a
-                  key={idx}
-                  href={social.href}
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500/30 transition-all"
-                >
-                  <social.icon className="w-5 h-5" />
-                </motion.a>
-              ))}
-            </div> */}
+
+            <div className="mt-6 flex items-center gap-3">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E1EF] bg-white text-gray-600 transition hover:border-[#7536C9] hover:text-[#7536C9]"
+              >
+                <FaInstagram size={18} />
+              </a>
+
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E1EF] bg-white text-gray-600 transition hover:border-[#7536C9] hover:text-[#7536C9]"
+              >
+                <FaFacebookF size={18} />
+              </a>
+
+              <a
+                href="mailto:erocialmedia@gmail.com"
+                aria-label="Email"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E1EF] bg-white text-gray-600 transition hover:border-[#7536C9] hover:text-[#7536C9]"
+              >
+                <Mail size={18} />
+              </a>
+            </div>
           </div>
 
-          {/* Product */}
+          {/* Explore */}
           <div>
-            <h3 className="text-white font-semibold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Product
+            <h3 className="mb-5 text-sm font-semibold text-[#211A2E]">
+              Explore
             </h3>
-            <ul className="space-y-3">
-              {['Features', 'Templates', 'Pricing', 'Demo', 'Updates'].map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
-                    className="text-gray-500 hover:text-white transition-colors text-sm"
-                    style={{ fontFamily: 'Inter, sans-serif' }}
+
+            <ul className="space-y-4">
+              {footerLinks.explore.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-gray-500 transition hover:text-[#7536C9]"
                   >
-                    {item}
-                  </a>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company */}
+          {/* Account */}
           <div>
-            <h3 className="text-white font-semibold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Company
+            <h3 className="mb-5 text-sm font-semibold text-[#211A2E]">
+              Your Account
             </h3>
-            <ul className="space-y-3">
-              {['About', 'Blog', 'Careers', 'Press', 'Contact'].map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
-                    className="text-gray-500 hover:text-white transition-colors text-sm"
-                    style={{ fontFamily: 'Inter, sans-serif' }}
+
+            <ul className="space-y-4">
+              {footerLinks.account.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-gray-500 transition hover:text-[#7536C9]"
                   >
-                    {item}
-                  </a>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Legal */}
+          {/* Contact */}
           <div>
-            <h3 className="text-white font-semibold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Legal
+            <h3 className="mb-5 text-sm font-semibold text-[#211A2E]">
+              Get in Touch
             </h3>
-            <ul className="space-y-3">
-              {['Privacy', 'Terms', 'Security', 'Cookies'].map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
-                    className="text-gray-500 hover:text-white transition-colors text-sm"
-                    style={{ fontFamily: 'Inter, sans-serif' }}
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
+
+            <a
+              href="mailto:erocialmedia@gmail.com"
+              className="group inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-[#7536C9]"
+            >
+              erocialmedia@gmail.com
+              <ArrowUpRight
+                size={14}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>
-            © 2024 Ebrandix. All rights reserved.
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center justify-between gap-4 pt-7 text-center sm:flex-row sm:text-left">
+          <p className="text-xs text-gray-400">
+            © {new Date().getFullYear()} Ebrandix. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">
-              Terms of Service
-            </a>
-          </div>
+
+          <p className="text-xs text-gray-400">
+            Made for businesses that want to stand out.
+          </p>
         </div>
       </div>
     </footer>

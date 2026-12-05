@@ -1,108 +1,199 @@
+
 "use client";
 
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { motion } from 'motion/react';
-import { InteractiveMockup } from './InteractiveMockup';
+import { ArrowRight, MoveUpRight } from "lucide-react";
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+type Template = {
+  _id: string;
+  name: string;
+  category: string;
+  backgroundUrl: string;
+};
 
 export function HeroSection() {
+  const router = useRouter();
+
+  const [templates, setTemplates] = useState<Template[]>([]);
+
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      try {
+        const res = await fetch("/api/templates");
+        const data = await res.json();
+
+        const list = Array.isArray(data)
+          ? data
+          : data.templates || [];
+
+        setTemplates(list.slice(0, 4));
+      } catch (error) {
+        console.error("Unable to load templates:", error);
+      }
+    };
+
+    fetchTemplates();
+  }, []);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 py-20 mt-20">
-      {/* Background gradient blobs */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/30 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/30 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.5, 0.3, 0.5],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-      </div>
+    <section className="relative bg-[#FAF9FC] pt-36 pb-20 px-5 sm:px-8 overflow-hidden">
 
-      <div className="relative max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        {/* Left Side - Content */}
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+
+        {/* LEFT CONTENT */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center lg:text-left z-10"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 mb-8"
-          >
-            <Sparkles className="w-4 h-4 text-purple-400" />
-            <span className="text-sm text-purple-300">AI-Powered Post Generation</span>
-          </motion.div>
-
-          <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            <span className="bg-gradient-to-r from-purple-400 via-indigo-400 to-blue-500 bg-clip-text text-transparent">
-              Your Posts.
-            </span>
-            <br />
-            <span className="text-white">Auto-Generated.</span>
-          </h1>
-
-          <p className="text-xl text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Create branded social media posts for your business in seconds.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 mb-8 justify-center lg:justify-start">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-700 text-white font-semibold flex items-center justify-center gap-2 shadow-lg shadow-purple-500/50 hover:shadow-xl hover:shadow-purple-500/60 transition-shadow"
-            >
-              Get Started Free
-              <ArrowRight className="w-5 h-5" />
-            </motion.button>
-            
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 text-white font-semibold hover:bg-white/10 transition-all"
-            >
-              See Demo
-            </motion.button>
-          </div>
-
-          <p className="text-sm text-gray-500 flex items-center justify-center lg:justify-start gap-2">
-            <span>No designer needed</span>
-            <span className="text-gray-700">•</span>
-            <span>Free to try</span>
-          </p>
-        </motion.div>
-
-        {/* Right Side - Interactive Mockup */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          transition={{ duration: 0.7 }}
           className="relative z-10"
         >
-          <InteractiveMockup />
+          <div className="flex items-center gap-3 mb-7">
+            <span className="w-10 h-[2px] bg-purple-600" />
+            <span className="text-sm font-semibold tracking-[0.16em] uppercase text-purple-700">
+              Your everyday design partner
+            </span>
+          </div>
+
+          <h1 className="text-5xl sm:text-6xl lg:text-[76px] leading-[1.05] font-bold tracking-[-0.055em] text-[#171321]">
+            Make your
+            <br />
+            business
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A020E0] to-[#4930D8]">
+              stand out.
+            </span>
+          </h1>
+
+          <p className="mt-7 text-lg sm:text-xl leading-relaxed text-gray-600 max-w-lg">
+            Beautiful social media designs for your business.
+            Choose a design, add your details and share it with the world.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 mt-9">
+
+            <button
+              onClick={() => router.push("/auth")}
+              className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-[#6525D9] text-white font-semibold hover:bg-[#5020B5] transition-colors shadow-lg shadow-purple-900/15"
+            >
+              Get Started
+              <ArrowRight size={19} />
+            </button>
+
+            <a
+              href="#designs"
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-gray-300 text-[#211B2D] font-semibold hover:border-purple-400 hover:text-purple-700 transition-colors"
+            >
+              Explore Designs
+              <MoveUpRight size={18} />
+            </a>
+
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-gray-500">
+            <span>✓ Ready-to-use designs</span>
+            <span>✓ Your business details</span>
+            <span>✓ Easy downloads</span>
+          </div>
         </motion.div>
+
+        {/* RIGHT SIDE - REAL POSTER SHOWCASE */}
+        <motion.div
+          initial={{ opacity: 0, x: 35 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative"
+        >
+
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 max-w-[570px] mx-auto">
+
+            {templates.length > 0 ? (
+              templates.map((template, index) => (
+                <motion.div
+                  key={template._id}
+                  initial={{ opacity: 0, y: 25 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 + index * 0.12 }}
+                  whileHover={{ y: -7 }}
+                  className={`relative aspect-square overflow-hidden rounded-2xl bg-white shadow-xl shadow-gray-900/10 ${
+                    index === 1 || index === 3 ? "mt-8" : ""
+                  }`}
+                >
+                  <img
+                    src={template.backgroundUrl}
+                    alt={template.name}
+                    className="w-full h-full object-cover"
+                  />
+
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/65 to-transparent p-4 pt-12">
+                    <p className="text-white text-sm font-semibold">
+                      {template.name}
+                    </p>
+                    <p className="text-white/75 text-xs mt-1">
+                      {template.category}
+                    </p>
+                  </div>
+                </motion.div>
+              ))
+            ) : (
+              <>
+                <div className="aspect-square rounded-2xl bg-gradient-to-br from-purple-100 to-purple-300 flex items-center justify-center text-center p-6">
+                  <span className="text-3xl font-bold text-purple-900">
+                    Your
+                    <br />
+                    Business
+                    <br />
+                    Deserves More.
+                  </span>
+                </div>
+
+                <div className="aspect-square mt-8 rounded-2xl bg-[#181344] flex items-center justify-center text-center p-6">
+                  <span className="text-3xl font-bold text-white">
+                    BIG
+                    <br />
+                    FESTIVAL
+                    <br />
+                    OFFER
+                  </span>
+                </div>
+
+                <div className="aspect-square rounded-2xl bg-[#F8D9D2] flex items-center justify-center text-center p-6">
+                  <span className="text-3xl font-bold text-[#9C3228]">
+                    Celebrate
+                    <br />
+                    Every
+                    <br />
+                    Moment.
+                  </span>
+                </div>
+
+                <div className="aspect-square mt-8 rounded-2xl bg-[#E7E4FF] flex items-center justify-center text-center p-6">
+                  <span className="text-3xl font-bold text-[#4930D8]">
+                    Special
+                    <br />
+                    Deals
+                    <br />
+                    Inside!
+                  </span>
+                </div>
+              </>
+            )}
+
+          </div>
+
+          <div className="absolute -bottom-6 -left-4 sm:-left-8 bg-white border border-gray-100 shadow-xl rounded-xl px-5 py-4">
+            <p className="text-xs text-gray-500">
+              Designed for businesses
+            </p>
+            <p className="text-lg font-bold text-[#211B2D]">
+              Made to be shared.
+            </p>
+          </div>
+
+        </motion.div>
+
       </div>
     </section>
   );
 }
-
-

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { ReactNode, useState } from "react";
@@ -10,36 +11,29 @@ interface AdminLayoutProps {
 
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
 
   return (
-    <div className="flex flex-row h-screen bg-gray-100">
-      {/* Mobile sidebar overlay */}
-      {sidebarOpen && isMobile && (
+    <div className="flex h-screen overflow-hidden bg-slate-50">
+      {/* Mobile overlay */}
+      {sidebarOpen && (
         <div
-          className="relative inset-0 z-40 bg-black bg-opacity-50 lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
       <AdminSidebar
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
-        isMobile={isMobile}
       />
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col overflow-hidden ">
-        {/* Header */}
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <AdminHeader
-          sidebarOpen={sidebarOpen}
           setSidebarOpen={setSidebarOpen}
-          setIsMobile={setIsMobile}
+          sidebarOpen={sidebarOpen}
         />
 
-        {/* Page content */}
-        <main className="flex-1 flex flex-col overflow-hidden overflow-y-scroll">
+        <main className="flex-1 overflow-y-auto">
           {children}
         </main>
       </div>

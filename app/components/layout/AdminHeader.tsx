@@ -1,70 +1,125 @@
+
 "use client";
 
-import { BellIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  Bars3Icon,
+  ArrowRightOnRectangleIcon,
+} from "@heroicons/react/24/outline";
 
 interface HeaderProps {
   sidebarOpen: boolean;
   setSidebarOpen: (open: boolean) => void;
-  setIsMobile: (isMobile: boolean) => void;
 }
 
-export default function AdminHeader({ 
-  sidebarOpen, 
-  setSidebarOpen, 
-//   setIsMobile 
+const pageTitles: Record<string, string> = {
+  "/admin": "Dashboard",
+  "/admin/templates": "Templates",
+  "/admin/layouts": "Layouts",
+  "/admin/settings": "Settings",
+};
+
+export default function AdminHeader({
+  sidebarOpen,
+  setSidebarOpen,
 }: HeaderProps) {
-  const [searchQuery, setSearchQuery] = useState("");
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [error, setError] = useState("");
+
+  const pageTitle =
+    pageTitles[pathname] ||
+    Object.keys(pageTitles)
+      .filter((path) => path !== "/admin" && pathname.startsWith(path))
+      .sort((a, b) => b.length - a.length)
+      .map((path) => pageTitles[path])[0] ||
+    "Admin Panel";
+
+  const handleLogout = async () => {
+    try {
+      setLoggingOut(true);
+      setError("");
+
+      const res = await fetch("/api/admin/logout", {
+        method: "POST",
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "Logout failed.");
+      }
+
+      router.replace("/admin/login");
+      router.refresh();
+    } catch (err) {
+      console.error("Logout error:", err);
+      setError(
+        err instanceof Error ? err.message : "Unable to logout."
+      );
+      setLoggingOut(false);
+    }
+  };
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Mobile menu button */}
+    <header className="sticky top-0 z-30 flex h-20 shrink-0 items-center justify-between border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur-md sm:px-6 lg:px-8">
+      {/* Left section */}
+      <div className="flex min-w-0 items-center gap-4">
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="rounded-xl p-2 text-slate-600 transition hover:bg-slate-100 lg:hidden"
+          aria-label="Toggle sidebar"
+        >
+          <Bars3Icon className="h-6 w-6" />
+        </button>
+
+        <div>
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+            {pageTitle}
+          </h2>
+          <p className="hidden text-xs text-slate-500 sm:block">
+            Welcome to your admin workspace
+          </p>
+        </div>
+      </div>
+
+      {/* Right section */}
+      <div className="flex items-center gap-3 sm:gap-5">
+        <div className="hidden items-center gap-3 sm:flex">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">
+            AD
+          </div>
+
+          <div className="hidden md:block">
+            <p className="text-sm font-semibold text-slate-800">
+              Administrator
+            </p>
+            <p className="text-xs text-slate-500">
+              Super Admin
+            </p>
+          </div>
+        </div>
+
+        <div className="h-9 w-px bg-slate-200" />
+
+        <div className="flex flex-col items-end">
           <button
-            className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
           >
-            {sidebarOpen ? (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            <ArrowRightOnRectangleIcon className="h-5 w-5" />
+            <span>{loggingOut ? "Logging out..." : "Logout"}</span>
           </button>
 
-          {/* Search */}
-          <div className="flex-1 max-w-md mx-4 lg:mx-0">
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" />
-              </div>
-              <input
-                type="text"
-                className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-          </div>
-
-          {/* Right side actions */}
-          <div className="flex items-center space-x-4">
-            <button className="p-2 text-gray-400 hover:text-gray-500 hover:bg-gray-100 rounded-lg">
-              <BellIcon className="h-6 w-6" />
-            </button>
-            
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center">
-                <span className="text-white font-medium text-sm">AD</span>
-              </div>
-              <span className="text-sm font-medium text-gray-700 hidden md:block">Admin User</span>
-            </div>
-          </div>
+          {error && (
+            <p className="absolute right-4 top-16 mt-1 text-xs text-red-600">
+              {error}
+            </p>
+          )}
         </div>
       </div>
     </header>
